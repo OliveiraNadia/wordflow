@@ -6,7 +6,7 @@ Trabalho da disciplina **Front-end Engineering** — MBA em Engenharia de Softwa
 
 | | |
 | --- | --- |
-| Website publicado | `<preencher após o deploy na Vercel>` |
+| Website publicado | `<preencher após o deploy no Render>` |
 | API publicada | `<preencher após o deploy no Render>` |
 | Repositório | `<preencher com a URL pública do GitHub>` |
 
@@ -72,7 +72,7 @@ Quem estuda inglês costuma esbarrar em palavras soltas, sem contexto e sem um l
 **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router 7, Lucide (ícones), fontes Literata e Instrument Sans auto-hospedadas (Fontsource).
 **Backend:** Node.js 22, Express 5, TypeScript, Zod (validação), Helmet, CORS, express-rate-limit, dotenv.
 **Qualidade:** ESLint (typescript-eslint, jsx-a11y, react-hooks), Prettier, Vitest, React Testing Library, Supertest, GitHub Actions.
-**Cloud:** Vercel (frontend) e Render (API).
+**Cloud:** Render (site estático para o frontend e Web Service para a API).
 
 ## Arquitetura
 
@@ -133,10 +133,10 @@ wordflow/
 │   │   ├── components/  contexts/  hooks/  pages/
 │   │   ├── services/  styles/  test/  types/  utils/
 │   │   └── App.tsx · main.tsx
-│   └── vercel.json
+│   └── vercel.json           # alternativa: deploy do frontend na Vercel
 ├── docs/                     # API.md, imagens, relatórios Lighthouse
 ├── scripts/lighthouse.sh     # auditoria da URL publicada
-├── render.yaml               # Blueprint do Render (API)
+├── render.yaml               # Blueprint do Render (API + site)
 └── .github/workflows/ci.yml  # lint + testes + build
 ```
 
@@ -244,26 +244,29 @@ Os testes de API usam um `fetch` injetado; nenhum teste depende da disponibilida
 
 ## Deploy
 
-### API no Render
+### Render (API + site)
 
-1. Publique este repositório no GitHub (público).
-2. No Render: **New › Blueprint** e selecione o repositório (o arquivo `render.yaml` já define build, start e health check). Alternativa manual: **New › Web Service**, *Root Directory* `backend`, *Build* `npm ci && npm run build`, *Start* `npm start`.
-3. Em *Environment*, defina `ALLOWED_ORIGINS` com a URL do frontend (pode ser ajustada depois do passo seguinte) e, se quiser, `OPENAI_API_KEY`.
-4. Valide: `curl https://<api>.onrender.com/health` e `curl https://<api>.onrender.com/api/words`.
+O arquivo `render.yaml` define os dois serviços, então um único Blueprint publica tudo:
 
-### Frontend na Vercel
+| Serviço | Tipo | Pasta | URL esperada |
+|---|---|---|---|
+| `wordflow-api` | Web Service (Node) | `backend` | `https://wordflow-api.onrender.com` |
+| `wordflow-web` | Static Site | `frontend` | `https://wordflow-web.onrender.com` |
 
-1. **Add New › Project**, importe o repositório e defina *Root Directory* `frontend` (framework detectado: Vite).
-2. Variáveis: `VITE_API_URL=https://<api>.onrender.com` e `VITE_BFF_URL=https://one1aojr-bff.onrender.com/ask`.
-3. Deploy. O `vercel.json` já configura o fallback de rotas da SPA e cabeçalhos de cache/segurança.
-4. Volte ao Render e ajuste `ALLOWED_ORIGINS` para a URL final da Vercel.
-5. Valide em produção: abrir o site, buscar palavras, favoritar, recarregar a página (os dados devem persistir) e trocar a fonte para "BFF da aula".
+1. No Render: **New › Blueprint** e selecione este repositório.
+2. O Render pede os valores marcados como `sync: false`: deixe `ALLOWED_ORIGINS` em branco por enquanto (aceita qualquer origem) e, se quiser, preencha `OPENAI_API_KEY`.
+3. Clique em **Apply** e aguarde os dois deploys.
+4. Confira as URLs geradas. Se o Render atribuir outro endereço à API, ajuste `VITE_API_URL` no serviço `wordflow-web` e faça **Manual Deploy** (a variável é usada no build).
+5. No `wordflow-api`, defina `ALLOWED_ORIGINS` com a URL final do site (ex.: `https://wordflow-web.onrender.com`).
+6. Valide: `curl https://<api>.onrender.com/health`, `curl https://<api>.onrender.com/api/words` e, no site, buscar palavras, favoritar, recarregar a página (os dados devem persistir) e trocar a fonte para "BFF da aula".
+
+A cada push na `main`, o Render publica os dois serviços novamente.
 
 ## Lighthouse e Web Vitals
 
 ### Resultados na URL publicada
 
-> **Pendente** — executar após o deploy: `./scripts/lighthouse.sh https://<site>.vercel.app`. O script salva os relatórios em `docs/lighthouse/producao/` e imprime a tabela abaixo. Substitua esta seção pelos valores e prints obtidos.
+> **Pendente** — executar após o deploy: `./scripts/lighthouse.sh https://<site>.onrender.com`. O script salva os relatórios em `docs/lighthouse/producao/` e imprime a tabela abaixo. Substitua esta seção pelos valores e prints obtidos.
 
 | Categoria / métrica | Mobile | Desktop |
 | ------------------- | ------ | ------- |

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Executa o Lighthouse (mobile e desktop) contra a URL publicada e salva os relatórios
-# em docs/lighthouse/producao/. Uso: ./scripts/lighthouse.sh https://seu-site.vercel.app
+# em docs/lighthouse/producao/. Uso: ./scripts/lighthouse.sh https://seu-site.onrender.com
 set -euo pipefail
 
-URL="${1:?Informe a URL publicada. Ex.: ./scripts/lighthouse.sh https://wordflow.vercel.app}"
+URL="${1:?Informe a URL publicada. Ex.: ./scripts/lighthouse.sh https://wordflow-web.onrender.com}"
 OUT="$(cd "$(dirname "$0")/.." && pwd)/docs/lighthouse/producao"
 mkdir -p "$OUT"
 
