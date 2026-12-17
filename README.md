@@ -14,7 +14,8 @@ Trabalho da disciplina **Front-end Engineering** — MBA em Engenharia de Softwa
 
 | Nome | RM |
 | ---- | -- |
-| `<preencher>` | `<preencher>` |
+| Nádia Regina de Oliveira Moretti | 373053 |
+| Leticia Perdun | 374269 |
 
 ---
 
