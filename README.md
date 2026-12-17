@@ -6,9 +6,9 @@ Trabalho da disciplina **Front-end Engineering** — MBA em Engenharia de Softwa
 
 | | |
 | --- | --- |
-| Website publicado | `<preencher após o deploy no Render>` |
+| Website publicado | https://wordflow-web.onrender.com |
 | API publicada | https://wordflow-api-bl1u.onrender.com |
-| Repositório | `<preencher com a URL pública do GitHub>` |
+| Repositório | https://github.com/OliveiraNadia/wordflow |
 
 ## Integrantes
 
