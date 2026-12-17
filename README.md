@@ -266,19 +266,23 @@ A cada push na `main`, o Render publica os dois serviços novamente.
 
 ### Resultados na URL publicada
 
-> **Pendente** — executar após o deploy: `./scripts/lighthouse.sh https://<site>.onrender.com`. O script salva os relatórios em `docs/lighthouse/producao/` e imprime a tabela abaixo. Substitua esta seção pelos valores e prints obtidos.
+Executada com Lighthouse 13 em https://wordflow-web.onrender.com em 17/12/2026 (`./scripts/lighthouse.sh https://wordflow-web.onrender.com`).
 
-| Categoria / métrica | Mobile | Desktop |
-| ------------------- | ------ | ------- |
-| Performance | — | — |
-| Accessibility | — | — |
-| Best Practices | — | — |
-| SEO | — | — |
-| LCP | — | — |
-| CLS | — | — |
-| TBT | — | — |
-| FCP | — | — |
-| Speed Index | — | — |
+| Categoria / métrica | Mobile | Desktop | Faixa "bom" |
+| ------------------- | ------ | ------- | ----------- |
+| Performance | 100 | 100 | ≥ 90 |
+| Accessibility | 100 | 100 | ≥ 90 |
+| Best Practices | 100 | 100 | ≥ 90 |
+| SEO | 100 | 100 | ≥ 90 |
+| LCP | 1,2 s | 0,3 s | ≤ 2,5 s |
+| CLS | 0,017 | 0,001 | ≤ 0,1 |
+| TBT | 0 ms | 0 ms | ≤ 200 ms |
+| FCP | 1,2 s | 0,3 s | ≤ 1,8 s |
+| Speed Index | 1,9 s | 0,4 s | ≤ 3,4 s |
+
+Relatórios completos: [mobile](docs/lighthouse/producao/mobile.report.html) · [desktop](docs/lighthouse/producao/desktop.report.html)
+
+<img src="docs/lighthouse/producao/mobile.png" alt="Relatório Lighthouse mobile (URL publicada)" width="640">
 
 ### Medição de referência (build de produção servido localmente)
 
