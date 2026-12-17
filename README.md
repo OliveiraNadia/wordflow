@@ -7,7 +7,7 @@ Trabalho da disciplina **Front-end Engineering** — MBA em Engenharia de Softwa
 | | |
 | --- | --- |
 | Website publicado | `<preencher após o deploy no Render>` |
-| API publicada | `<preencher após o deploy no Render>` |
+| API publicada | https://wordflow-api-bl1u.onrender.com |
 | Repositório | `<preencher com a URL pública do GitHub>` |
 
 ## Integrantes
@@ -250,7 +250,7 @@ O arquivo `render.yaml` define os dois serviços, então um único Blueprint pub
 
 | Serviço | Tipo | Pasta | URL esperada |
 |---|---|---|---|
-| `wordflow-api` | Web Service (Node) | `backend` | `https://wordflow-api.onrender.com` |
+| `wordflow-api` | Web Service (Node) | `backend` | `https://wordflow-api-bl1u.onrender.com` |
 | `wordflow-web` | Static Site | `frontend` | `https://wordflow-web.onrender.com` |
 
 1. No Render: **New › Blueprint** e selecione este repositório.

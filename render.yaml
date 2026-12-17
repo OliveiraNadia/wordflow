@@ -45,7 +45,7 @@ services:
       # URL pública da API acima. Se o Render der outro endereço ao serviço
       # wordflow-api, ajuste aqui no painel e faça um novo deploy do site.
       - key: VITE_API_URL
-        value: https://wordflow-api.onrender.com
+        value: https://wordflow-api-bl1u.onrender.com
       - key: VITE_BFF_URL
         value: https://one1aojr-bff.onrender.com/ask
     routes:
